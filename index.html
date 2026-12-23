@@ -2,166 +2,77 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-content="width=devise-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arvin App Store</title>
-
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Tahoma,
-sans-serif;
-    background: #101426;
-    color:white;
-}
-
-header {
-    background: #202945;
-    padding: 25px 15px;
-    text-align: center;
-}
-
-header h1 {
-    color: #48e0c1;
-    margin: 0;
-    font-size: 30px;
-}
-
-header p {
-    color: #c4cce0;
-}
-
-.search {
-    width: 90%;
-    padding: 14px;
-    margin: 20px 5%;
-    border-radius: 12px;
-    font-size: 16px;
-}
-
-h2 {
-    margin: 20px;
-    color: #48e0c1;
-}
-
-.apps {
-    display: grid;
-    grid-template-co;umns:
-reprat(2, 1fr);
-    gap: 15px;padding: 15px;
-    padding: 15px;
-}
-
-.app {
-    background: #202945;
-    padding: 20px 10px;
-    text-align: center;
-    border-radius: 18px;
-}
-
-.app .emoji {
-    font-size: 42px;
-}
-
-.app h3 {
-    margin: 10px 0;
-}
-
-.app button {
-    background: #48e0c1;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-weight: bold;
-}
+*{box-sizing:border-box}body{margin:0;background:#101426;color:#fff;font-family:Tahoma,Arial}
+header{padding:28px 15px;text-align:center;background:linear-gradient(120deg,#5638d5,#087fbc)}
+header h1{margin:0;font-size:27px}header p{color:#e1e5ff}
+main{max-width:850px;margin:auto;padding:18px}button,input,textarea{font:inherit}
+#search{width:100%;padding:14px;border:0;border-radius:12px;margin:12px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:13px}
+.card{background:#202943;border:1px solid #344365;border-radius:17px;padding:20px 10px;text-align:center;cursor:pointer}
+.card:hover{background:#303e65}.emoji{font-size:38px}.card h3{margin:10px 0 5px}.card small{color:#aab8d5}
+#app{display:none;background:#202943;border-radius:18px;padding:17px;margin-top:18px}
+button{border:0;border-radius:9px;padding:10px 14px;background:#7658ee;color:white;cursor:pointer;margin:4px}
+.back{background:#52617c}#game{text-align:center;margin-top:15px}
+#board2048{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:330px;margin:15px auto}
+.tile{background:#364363;border-radius:9px;aspect-ratio:1;display:grid;place-items:center;font-size:24px;font-weight:bold}
+textarea{width:100%;min-height:160px;border-radius:10px;padding:12px;background:#111b30;color:white;border:1px solid #64749a}
+#draw{background:white;border-radius:10px;width:100%;touch-action:none}
+.calc{max-width:300px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.calc input{grid-column:span 4;width:100%;padding:15px;text-align:left;font-size:25px;border-radius:8px}
+.calc button{font-size:20px;padding:15px;margin:0}
+.mine{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:330px;margin:15px auto}
+.mine button{aspect-ratio:1;padding:0;margin:0;background:#435577}
+.sudoku{display:grid;grid-template-columns:repeat(4,1fr);max-width:280px;margin:15px auto;gap:4px}
+.sudoku input{width:100%;min-width:0;text-align:center;padding:12px 0;font-size:20px;border-radius:5px;border:1px solid #64749a}
+footer{text-align:center;color:#8c9bb9;padding:25px}
 </style>
 </head>
-
 <body>
-
-<header>
-    <h1>ARVIN APP STORE</h1>
-    <p>دنیایی از بازیها و برنامه های جذاب</p>
-</header>
-
-<input class="search" type="text"
-placeholder="...جستجوی بازی یا برنامه">
-
-<h2>برنامه های محبوب</h2>
-
-<div class="appd">
-
-<div class="app">
-    <div class="emoji"> </div>
-    <h3>2048</h3>
-    <button>مشاهده</button>
+<header><h1>🚀 ARVIN APP STORE</h1><p>دنیای بازی و سرگرمی در یک برنامه</p></header>
+<main>
+<input id="search" placeholder="🔍 جستجوی برنامه..." oninput="filterApps(this.value)">
+<div class="grid" id="apps">
+<div class="card" data-name="2048"><div class="emoji">🔢</div><h3>2048</h3><small>بازی فکری</small></div>
+<div class="card" data-name="سودوکو"><div class="emoji">🧩</div><h3>سودوکو</h3><small>هوش و تمرکز</small></div>
+<div class="card" data-name="مین یاب"><div class="emoji">💣</div><h3>مین‌یاب</h3><small>بازی هیجانی</small></div>
+<div class="card" data-name="ماشین حساب"><div class="emoji">🧮</div><h3>ماشین‌حساب</h3><small>محاسبات سریع</small></div>
+<div class="card" data-name="یادداشت"><div class="emoji">📝</div><h3>یادداشت</h3><small>ثبت نوشته‌ها</small></div>
+<div class="card" data-name="نقاشی"><div class="emoji">🎨</div><h3>نقاشی</h3><small>هنر و خلاقیت</small></div>
 </div>
-
-<div class="app">
-    <div class="emoji">  </div>
-    <h3>سودوکو</h3>
-    <button>مشاهده</button>
-</div>
-
-<div class="app">
-    <div class="emoji">  </div>
-    <h3>مین یاب</h3>
-    <button>مشاهده</button>
-</div>
-
-<div class="app">
-    <div class="emoji">  </div>
-    <h3>ماشین حساب</h3>
-    <button>مشاهده</button>
-</div>
-
-<div class="app">
-    <div class="emoji">  </div>
-    <h3>یادداشت</h3>
-    <button>مشاهده</button>
-</div>
-
-<div class="app">
-    <div class="emoji">  </div>
-    <h3>نقاشی</h3>
-    <button>مشاهده</button>
-</div>
-
-</div>
-
+<section id="app"><button class="back" onclick="goHome()">⬅ بازگشت</button><h2 id="appTitle"></h2><div id="game"></div></section>
+</main>
+<footer>Made with ❤️ by Arvin | Version 1.0</footer>
 <script>
-const search =
-document.querySelector(".search");
-
-search.addEventListener("input",
-function() {
-
-    const value =
-search.value.trim().toLowerCase();
-
-    const apps =
-document.querySelectorAll(".app");
-
-    apps.forEach(function(app) {
-
-    const name =
-app,querySelector("h3").textContent
-.toLowerCase();
-
-      app.style.display =
-name.includes(value) ? "block" :
-"none";
-
-    });
-
-});
+const app=document.getElementById("app"),game=document.getElementById("game"),title=document.getElementById("appTitle");
+let current="";
+document.querySelectorAll(".card").forEach(c=>c.onclick=()=>openApp(c.dataset.name));
+function filterApps(q){document.querySelectorAll(".card").forEach(c=>c.style.display=c.dataset.name.includes(q.trim())?"block":"none")}
+function goHome(){app.style.display="none";document.getElementById("apps").style.display="grid";document.getElementById("search").style.display="block"}
+function openApp(n){current=n;document.getElementById("apps").style.display="none";document.getElementById("search").style.display="none";app.style.display="block";title.textContent=n;game.innerHTML="";
+if(n==="2048")game2048();if(n==="ماشین حساب")calculator();if(n==="یادداشت")notes();if(n==="نقاشی")drawing();if(n==="مین یاب")mines();if(n==="سودوکو")sudoku();}
+let board,score;
+function game2048(){score=0;board=Array.from({length:4},()=>Array(4).fill(0));addTile();addTile();game.innerHTML='<h3>امتیاز: <span id="score">0</span></h3><div id="board2048"></div><p>با دکمه‌ها یا کلیدهای جهت‌دار بازی کن</p><div><button onclick="move(0,-1)">⬆</button><br><button onclick="move(-1,0)">⬅</button><button onclick="move(0,1)">⬇</button><button onclick="move(1,0)">➡</button></div><button onclick="game2048()">شروع دوباره</button>';render2048()}
+function addTile(){let e=[];board.forEach((r,y)=>r.forEach((v,x)=>{if(!v)e.push([y,x])}));if(e.length){let [y,x]=e[Math.floor(Math.random()*e.length)];board[y][x]=Math.random()<.9?2:4}}
+function render2048(){let el=document.getElementById("board2048");if(!el)return;el.innerHTML="";board.flat().forEach(v=>{let d=document.createElement("div");d.className="tile";d.textContent=v||"";el.appendChild(d)});document.getElementById("score").textContent=score}
+function move(dx,dy){let old=JSON.stringify(board);for(let i=0;i<4;i++){let line=[];for(let j=0;j<4;j++){let x=dx===1?3-j:dx===-1?j:i,y=dy===1?3-j:dy===-1?j:i;line.push(board[y][x])}let a=line.filter(v=>v);for(let j=0;j<a.length-1;j++)if(a[j]===a[j+1]){a[j]*=2;score+=a[j];a.splice(j+1,1)}while(a.length<4)a.push(0);for(let j=0;j<4;j++){let x=dx===1?3-j:dx===-1?j:i,y=dy===1?3-j:dy===-1?j:i;board[y][x]=a[j]}}
+if(old!==JSON.stringify(board))addTile();render2048()}
+document.addEventListener("keydown",e=>{if(current!=="2048")return;let m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(m){e.preventDefault();move(...m)}});
+function calculator(){game.innerHTML='<div class="calc"><input id="display" readonly value="0"><button onclick="putCalc(\'7\')">7</button><button onclick="putCalc(\'8\')">8</button><button onclick="putCalc(\'9\')">9</button><button onclick="putCalc(\'/\')">÷</button><button onclick="putCalc(\'4\')">4</button><button onclick="putCalc(\'5\')">5</button><button onclick="putCalc(\'6\')">6</button><button onclick="putCalc(\'*\')">×</button><button onclick="putCalc(\'1\')">1</button><button onclick="putCalc(\'2\')">2</button><button onclick="putCalc(\'3\')">3</button><button onclick="putCalc(\'-\')">−</button><button onclick="putCalc(\'0\')">0</button><button onclick="putCalc(\'.\')">.</button><button onclick="calcResult()">=</button><button onclick="putCalc(\'+\')">+</button><button onclick="clearCalc()" style="grid-column:span 4">پاک کردن</button></div>'}
+function putCalc(v){let d=document.getElementById("display");d.value=d.value==="0"?v:d.value+v}
+function clearCalc(){document.getElementById("display").value="0"}
+function calcResult(){let d=document.getElementById("display");try{if(!/^[0-9+\-*/.() ]+$/.test(d.value))throw 0;d.value=Function('"use strict";return ('+d.value+')')()}catch(e){d.value="خطا"}}
+function notes(){game.innerHTML='<p>یادداشتت را بنویس؛ به‌صورت خودکار ذخیره می‌شود.</p><textarea id="note" placeholder="اینجا بنویس..."></textarea><p id="saved">ذخیره شد ✓</p>';let n=document.getElementById("note");n.value=localStorage.getItem("arvin-note")||"";n.oninput=()=>{localStorage.setItem("arvin-note",n.value);document.getElementById("saved").textContent="ذخیره شد ✓"}}
+function drawing(){game.innerHTML='<p>با انگشت یا ماوس نقاشی کن.</p><canvas id="draw" width="700" height="400"></canvas><br><button onclick="clearDrawing()">پاک کردن</button><button onclick="saveDrawing()">ذخیره نقاشی</button>';let c=document.getElementById("draw"),ctx=c.getContext("2d");ctx.lineWidth=4;ctx.lineCap="round";let down=false;c.onpointerdown=e=>{down=true;let r=c.getBoundingClientRect();ctx.beginPath();ctx.moveTo((e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height)};c.onpointermove=e=>{if(!down)return;let r=c.getBoundingClientRect();ctx.lineTo((e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height);ctx.stroke()};c.onpointerup=c.onpointerleave=()=>down=false}
+function clearDrawing(){let c=document.getElementById("draw");c.getContext("2d").clearRect(0,0,c.width,c.height)}
+function saveDrawing(){let a=document.createElement("a");a.download="Arvin-Drawing.png";a.href=document.getElementById("draw").toDataURL();a.click()}
+let mineBoard=[],mineOver=false;
+function mines(){mineOver=false;mineBoard=Array.from({length:64},(_,i)=>({bomb:false,open:false}));let picks=[];while(picks.length<10){let x=Math.floor(Math.random()*64);if(!picks.includes(x))picks.push(x)}picks.forEach(i=>mineBoard[i].bomb=true);game.innerHTML='<p>۱۰ مین پنهان شده‌اند؛ خانه‌های امن را پیدا کن!</p><div class="mine" id="mine"></div><button onclick="mines()">شروع دوباره</button>';let el=document.getElementById("mine");mineBoard.forEach((b,i)=>{let bt=document.createElement("button");bt.textContent="";bt.onclick=()=>openMine(i,bt);el.appendChild(bt)})}
+function openMine(i,bt){if(mineOver||mineBoard[i].open)return;mineBoard[i].open=true;if(mineBoard[i].bomb){bt.textContent="💣";mineOver=true;document.querySelectorAll(".mine button").forEach((b,j)=>{if(mineBoard[j].bomb)b.textContent="💣"});alert("باختی! دوباره تلاش کن.");return}let y=Math.floor(i/8),x=i%8,count=0;for(let yy=Math.max(0,y-1);yy<=Math.min(7,y+1);yy++)for(let xx=Math.max(0,x-1);xx<=Math.min(7,x+1);xx++)if(mineBoard[yy*8+xx].bomb)count++;bt.textContent=count||"✓";bt.style.background="#26334d";if(mineBoard.filter(b=>!b.bomb&&b.open).length===54){mineOver=true;alert("آفرین! برنده شدی 🎉")}}
+function sudoku(){let puzzle=[1,0,3,4,3,4,1,0,2,1,4,3,4,3,2,1];game.innerHTML='<p>خانه‌های خالی را با عدد مناسب از ۱ تا ۴ پر کن.</p><div class="sudoku" id="sdk"></div><button onclick="checkSudoku()">بررسی پاسخ</button><button onclick="sudoku()">شروع دوباره</button>';let el=document.getElementById("sdk");puzzle.forEach((v,i)=>{let inp=document.createElement("input");inp.maxLength=1;inp.inputMode="numeric";inp.id="s"+i;if(v){inp.value=v;inp.disabled=true}el.appendChild(inp)})}
+function checkSudoku(){let ans=[1,2,3,4,3,4,1,2,2,1,4,3,4,3,2,1];let ok=true;ans.forEach((v,i)=>{let e=document.getElementById("s"+i);if(Number(e.value)!==v){ok=false;e.style.background="#633b48"}else e.style.background="#285044"});alert(ok?"آفرین! پاسخ درست است 🎉":"بعضی خانه‌ها اشتباه‌اند؛ دوباره تلاش کن.")}
 </script>
-
 </body>
 </html>
-
