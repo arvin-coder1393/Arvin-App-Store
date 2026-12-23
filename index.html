@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=devise-width,initial-scale=1.0">
+<title>Arvin App Store</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Tahoma,
+sans-serif;
+    background: #101426;
+    color:white;
+}
+
+header {
+    background: #202945;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+header h1 {
+    color: #48e0c1;
+    margin: 0;
+    font-size: 30px;
+}
+
+header p {
+    color: #c4cce0;
+}
+
+.search {
+    width: 90%;
+    padding: 14px;
+    margin: 20px 5%;
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+h2 {
+    margin: 20px;
+    color: #48e0c1;
+}
+
+.apps {
+    display: grid;
+    grid-template-co;umns:
+reprat(2, 1fr);
+    gap: 15px;padding: 15px;
+    padding: 15px;
+}
+
+.app {
+    background: #202945;
+    padding: 20px 10px;
+    text-align: center;
+    border-radius: 18px;
+}
+
+.app .emoji {
+    font-size: 42px;
+}
+
+.app h3 {
+    margin: 10px 0;
+}
+
+.app button {
+    background: #48e0c1;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>ARVIN APP STORE</h1>
+    <p>دنیایی از بازیها و برنامه های جذاب</p>
+</header>
+
+<input class="search" type="text"
+placeholder="...جستجوی بازی یا برنامه">
+
+<h2>برنامه های محبوب</h2>
+
+<div class="appd">
+
+<div class="app">
+    <div class="emoji"> </div>
+    <h3>2048</h3>
+    <button>مشاهده</button>
+</div>
+
+<div class="app">
+    <div class="emoji">  </div>
+    <h3>سودوکو</h3>
+    <button>مشاهده</button>
+</div>
+
+<div class="app">
+    <div class="emoji">  </div>
+    <h3>مین یاب</h3>
+    <button>مشاهده</button>
+</div>
+
+<div class="app">
+    <div class="emoji">  </div>
+    <h3>ماشین حساب</h3>
+    <button>مشاهده</button>
+</div>
+
+<div class="app">
+    <div class="emoji">  </div>
+    <h3>یادداشت</h3>
+    <button>مشاهده</button>
+</div>
+
+<div class="app">
+    <div class="emoji">  </div>
+    <h3>نقاشی</h3>
+    <button>مشاهده</button>
+</div>
+
+</div>
+
+<script>
+const search =
+document.querySelector(".search");
+
+search.addEventListener("input",
+function() {
+
+    const value =
+search.value.trim().toLowerCase();
+
+    const apps =
+document.querySelectorAll(".app");
+
+    apps.forEach(function(app) {
+
+    const name =
+app,querySelector("h3").textContent
+.toLowerCase();
+
+      app.style.display =
+name.includes(value) ? "block" :
+"none";
+
+    });
+
+});
+</script>
+
+</body>
+</html>
+
